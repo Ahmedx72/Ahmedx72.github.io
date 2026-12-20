@@ -1,578 +1,101 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
-<title>Ahmed Hazem — Digital Forensics Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ahmed Hazem — cybersecurity student at Egyptian Russian University, learning penetration testing, network security and digital forensics.">
+<title>Ahmed Hazem — Cybersecurity Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0a101d; --bg2:#0e1626; --panel:#121d31; --panel2:#16233c;
-  --ink:#edf2fa; --muted:#a7b6cc; --faint:#7e90ab;
-  --line:#243453; --cyan:#2fd4c4; --cyan-dim:#123b3a; --amber:#ffb454; --violet:#9d8cff;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{
-  margin:0;color:var(--ink);
-  background:
-    radial-gradient(900px 480px at 85% -120px, rgba(47,212,196,.14), transparent 60%),
-    radial-gradient(700px 420px at -10% 320px, rgba(157,140,255,.10), transparent 60%),
-    var(--bg);
-  font-family:"Sora",system-ui,sans-serif;font-size:16.5px;line-height:1.65;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  overflow-x:hidden;
-}
-a{color:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 26px}
-
-/* ---------- Nav ---------- */
-.topbar{position:sticky;top:0;z-index:40;background:rgba(10,16,29,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1140px;margin:0 auto;padding:12px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:.01em}
-.brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),#1b8fd6);display:grid;place-items:center;color:#06231f;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px}
-.brand small{display:block;font-weight:400;font-size:11.5px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
-.topnav{display:flex;flex-wrap:wrap;gap:4px}
-.topnav a{text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 13px;border-radius:999px}
-.topnav a:hover{color:var(--ink);background:var(--panel2)}
-.topnav a.active{color:#06231f;background:var(--cyan)}
-
-/* ---------- Hero ---------- */
-.hero{padding:70px 0 46px}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 18px}
-.hero h1{font-size:clamp(52px,8.5vw,96px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0 0 16px}
-.hero h1 .grad{background:linear-gradient(92deg,var(--cyan),#5db9ff 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-size:clamp(18px,2.6vw,24px);font-weight:700;margin:0 0 12px}
-.lede{color:var(--muted);font-size:18px;max-width:680px;margin:0 0 34px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
-.btn:hover{border-color:var(--cyan);color:var(--cyan)}
-.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#06231f}
-.btn.primary:hover{background:#5fe3d4;color:#06231f}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
-.stat b{display:block;font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--cyan);line-height:1.1}
-.stat span{font-size:13.5px;color:var(--muted)}
-.info-strip{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:var(--muted);font-size:14.5px}
-.info-strip b{color:var(--ink);font-weight:600}
-.info-strip a{color:var(--cyan);text-decoration:none}
-
-/* ---------- Sections ---------- */
-section{padding:52px 0 8px;scroll-margin-top:84px}
-.sec-head{margin-bottom:28px}
-.sec-head .idx{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
-.sec-head h2{font-size:clamp(30px,4.6vw,44px);letter-spacing:-.025em;font-weight:800;margin:8px 0 8px}
-.sec-head p{margin:0;color:var(--muted);max-width:720px}
-
-/* Profile */
-.profile-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
-.bio{font-size:18px;line-height:1.72;margin:0 0 16px}
-.bio strong{color:var(--cyan)}
-.card p.note{color:var(--muted);margin:0}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px;line-height:1.45}
-th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:500}
-td.when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--cyan);white-space:nowrap;padding-right:18px}
-td .sub{color:var(--muted);font-size:13.5px;display:block}
-
-/* ---------- Activity panels ---------- */
-.activity{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:36px;margin:0 0 34px;scroll-margin-top:84px}
-.act-head{display:flex;gap:22px;align-items:flex-start;margin-bottom:18px}
-.act-no{flex:0 0 auto;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#06231f;background:linear-gradient(135deg,var(--cyan),#1b8fd6)}
-.activity.a3 .act-no{background:linear-gradient(135deg,var(--amber),#ff7a59);color:#2b1400}
-.kind{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:4px 0 6px}
-.activity.a3 .kind{color:var(--amber)}
-.act-head h3{font-size:clamp(24px,3.6vw,34px);line-height:1.18;letter-spacing:-.02em;font-weight:800;margin:0}
-.overview{color:#d5deee;font-size:17px;line-height:1.7;max-width:900px;margin:0 0 24px}
-.overview strong{color:var(--cyan)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px}
-.fact{background:rgba(10,16,29,.45);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.fact b{display:block;font-size:28px;font-weight:800;color:var(--cyan);line-height:1.15}
-.activity.a3 .fact b{color:var(--amber)}
-.fact span{font-size:13px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;margin-bottom:8px}
-.block h4{font-size:12.5px;font-family:"IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 12px;font-weight:500}
-.block ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
-.block li{padding-left:22px;position:relative;color:#d5deee;line-height:1.58;font-size:15.5px}
-.block li::before{content:"▸";position:absolute;left:2px;color:var(--cyan);font-weight:700}
-.activity.a3 .block li::before{color:var(--amber)}
-.block p{margin:0;color:#d5deee;line-height:1.62;font-size:15.5px}
-.block code{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--cyan-dim);padding:1px 7px;border-radius:6px;color:var(--cyan);overflow-wrap:anywhere}
-
-/* Report downloads */
-.report{margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a101d}
-.report-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;background:rgba(47,212,196,.07)}
-.activity.a3 .report-bar{background:rgba(255,180,84,.08)}
-.report-bar .rt{font-weight:800;font-size:16px}
-.report-bar .rt small{display:block;font-weight:400;font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace;margin-top:2px}
-.report-actions{display:flex;gap:10px;flex-wrap:wrap}
-.report-actions a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan)}
-.report-actions a:hover{background:var(--cyan);color:#06231f}
-.report-actions a.dl{background:var(--cyan);color:#06231f}
-.report-actions a.dl:hover{background:#5fe3d4}
-.activity.a3 .report-actions a{border-color:var(--amber);color:var(--amber)}
-.activity.a3 .report-actions a:hover{background:var(--amber);color:#2b1400}
-.activity.a3 .report-actions a.dl{background:var(--amber);color:#2b1400}
-.tags{margin:22px 0 0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--faint);line-height:2}
-.tags b{color:var(--muted);font-weight:500}
-
-/* Skills */
-.skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:22px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.pills li{padding:0}
-.pills li::before{content:none}
-.pills span{display:inline-block;background:rgba(10,16,29,.45);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:#d5deee}
-.subhead{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:34px 0 16px}
-.workflow{display:flex;flex-wrap:wrap;gap:10px}
-.workflow span{flex:1 1 128px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;font-size:14.5px}
-.workflow b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--cyan);letter-spacing:.1em;margin-bottom:3px;font-weight:500}
-.workflow-note{color:var(--muted);margin:14px 0 0;max-width:760px}
-.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;list-style:none;margin:0;padding:0}
-.outcomes li{padding:11px 0 11px 28px;border-bottom:1px solid var(--line);position:relative;font-weight:600;font-size:15.5px}
-.outcomes li::before{content:"✓";position:absolute;left:2px;color:var(--cyan);font-weight:800}
-
-/* Certificates */
-.cert-card{padding:10px 28px 18px}
-.cert-table td:first-child{font-weight:700;font-size:16px}
-.cert-table .issuer{color:var(--muted)}
-.cert-table td.when{text-align:right;padding-right:0}
-
-/* Contact */
-.contact{margin:64px 0 0;border-top:1px solid var(--line);background:var(--bg2)}
-.contact-in{max-width:1140px;margin:0 auto;padding:56px 26px 30px}
-.contact .idx{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
-.contact h2{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:12px 0 10px}
-.contact .role2{color:var(--muted);margin:0 0 32px;font-size:17px}
-.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.contact-links a{display:block;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-decoration:none}
-.contact-links a:hover{border-color:var(--cyan)}
-.contact-links small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
-.contact-links span{font-size:clamp(17px,2.6vw,23px);font-weight:800;overflow-wrap:anywhere;color:var(--cyan)}
-footer{color:var(--faint);font-size:13px;padding:28px 0 6px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-@media (max-width:900px){
-  .profile-grid,.cols{grid-template-columns:1fr}
-  .skill-cols{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-}
-@media (max-width:600px){
-  .wrap,.topbar-in,.contact-in{padding-left:18px;padding-right:18px}
-  .hero{padding:44px 0 36px}
-  .topnav a{padding:7px 10px;font-size:12.5px}
-  .activity{padding:24px 20px;border-radius:18px}
-  .act-head{gap:14px}
-  .act-no{width:50px;height:50px;border-radius:14px;font-size:19px}
-  .facts{grid-template-columns:1fr}
-  .outcomes,.contact-links{grid-template-columns:1fr}
-  .card{padding:22px}
-  .cert-card{padding:6px 20px 14px}
-  td.when{white-space:normal}
-  .cert-table td.when{text-align:left}
-  .cert-table tr{display:grid;grid-template-columns:1fr;padding:8px 0;border-bottom:1px solid var(--line)}
-  .cert-table td{border-bottom:0;padding:2px 0}
-  .cert-table thead{display:none}
-}
-</style>
-</head>
-<body>
-
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="#top"><span class="mark">AH</span><span>Ahmed Hazem<small>Digital Forensics Portfolio</small></span></a>
-    <nav class="topnav" aria-label="Portfolio sections">
-      <a href="#profile" data-nav="profile">Profile</a>
-      <a href="#activities" data-nav="activities">Activities &amp; Reports</a>
-      <a href="#skills" data-nav="skills">Skills</a>
-      <a href="#certificates" data-nav="certificates">Certificates</a>
-      <a href="#contact" data-nav="contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<div class="wrap" id="top">
-
-  <!-- HERO -->
-  <div class="hero">
-    <p class="eyebrow">Digital Forensics · Egyptian Russian University</p>
-    <h1>Ahmed <span class="grad">Hazem</span></h1>
-    <p class="role">Cybersecurity Student — Digital Forensics &amp; Network Security</p>
-    <p class="lede">My complete Digital Forensics portfolio: the four activities with their full reports and presentations as PDF files — download each one from its activity section below.</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#activities">View Activities &amp; Reports</a>
-      <a class="btn" href="#certificates">Certificates</a>
-      <a class="btn" href="#contact">Contact</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>4</b><span>Activities completed</span></div>
-      <div class="stat"><b>4</b><span>Full reports for download</span></div>
-      <div class="stat"><b>7</b><span>Certificates</span></div>
-      <div class="stat"><b>2027</b><span>Expected graduation</span></div>
-    </div>
-    <div class="info-strip">
-      <span><b>University:</b> Egyptian Russian University</span>
-      <span><b>Program:</b> Cybersecurity</span>
-      <span><b>Location:</b> Mansoura, Egypt</span>
-      <span><b>Email:</b> <a href="mailto:hazem251104@gmail.com">hazem251104@gmail.com</a></span>
-      <span><b>Phone:</b> <a href="tel:+201062413185">01062413185</a></span>
-    </div>
-  </div>
-
-  <!-- PROFILE -->
-  <section id="profile">
-    <div class="sec-head"><span class="idx">01 — Profile</span><h2>About Me</h2><p>Education and training behind the four activities below.</p></div>
-    <div class="profile-grid">
-      <div class="card">
-        <p class="bio">I am a <strong>Cybersecurity student</strong> at the Egyptian Russian University. My academic interests include digital investigations, network security, evidence handling, and applying technical methods to support evidence-based conclusions.</p>
-        <p class="note">This portfolio brings together my certificates, skills, and the four Digital Forensics activities — each activity section contains its summary, key results, tools, deliverables, and the complete report.</p>
-      </div>
-      <div class="card">
-        <table>
-          <thead><tr><th>When</th><th>Education &amp; Training</th></tr></thead>
-          <tbody>
-            <tr><td class="when">Expected 2027</td><td><strong>Egyptian Russian University</strong><span class="sub">Cybersecurity</span></td></tr>
-            <tr><td class="when">25 May 2026</td><td><strong>HCIA-Cloud Computing V5.5 Course</strong><span class="sub">Huawei ICT Academy</span></td></tr>
-            <tr><td class="when">24 May 2026</td><td><strong>Overview of AI</strong><span class="sub">Huawei ICT Academy</span></td></tr>
-            <tr><td class="when">16 Apr 2026</td><td><strong>HCIA-Security V4.0 Course</strong><span class="sub">Huawei ICT Academy</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACTIVITIES -->
-  <section id="activities">
-    <div class="sec-head"><span class="idx">02 — Activities</span><h2>The Four Activities &amp; Their Reports</h2><p>Each activity below includes its full required report and presentation as PDF files — use the Download buttons in each activity section.</p></div>
-
-    <!-- ACTIVITY 1 -->
-    <article class="activity" id="activity-1">
-      <div class="act-head">
-        <div class="act-no" aria-hidden="true">01</div>
-        <div>
-          <p class="kind">Activity 01 · Framework Analysis</p>
-          <h3>Digital Forensics Workforce — NICE Framework</h3>
-        </div>
-      </div>
-      <p class="overview">Three work roles were selected from the official <strong>NIST NICE Workforce Framework</strong> and analysed using the framework itself — each role's description, responsibilities, and the Knowledge, Skills and Tasks (KSTs) it requires, taken from the framework rather than written from memory.</p>
-      <div class="facts">
-        <div class="fact"><b>3</b><span>NICE work roles analysed</span></div>
-        <div class="fact"><b>7</b><span>Pages of report content, plus cover</span></div>
-        <div class="fact"><b>8</b><span>Presentation slides</span></div>
-      </div>
-      <div class="cols">
-        <div class="block">
-          <h4>Work Roles Studied</h4>
-          <ul>
-            <li><strong>Digital Forensics</strong> (<code>PD-WRL-002</code>)</li>
-            <li><strong>Digital Evidence Analysis</strong> (<code>IN-WRL-002</code>)</li>
-            <li><strong>Incident Response</strong> (<code>PD-WRL-003</code>)</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h4>Results — What the Analysis Produced</h4>
-          <ul>
-            <li>A competency mapping matrix linking each work role to its official KSTs, with their framework codes.</li>
-            <li>A responsibilities mapping comparing what each of the three roles owns.</li>
-            <li>A gap analysis answering four questions: core beginner competencies, skills that need hands-on lab training, evidence integrity and legal admissibility, and useful training and certifications.</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h4>Tools &amp; Method</h4>
-          <p>The official NIST NICE Framework as the single source for role descriptions, responsibilities, and KSTs — every requirement traced back to its framework entry.</p>
-        </div>
-        <div class="block">
-          <h4>Deliverables</h4>
-          <ul>
-            <li>Technical report — 7 pages of content plus cover (within the required 5–7 pages).</li>
-            <li>Presentation — 8 slides (within the required 5–10).</li>
-          </ul>
-        </div>
-      </div>
-      <div class="report">
-        <div class="report-bar">
-          <div class="rt">Full Report &amp; Presentation — Activity 1<small>Report: 8 pages · Presentation: 8 slides (PDF)</small></div>
-          <div class="report-actions">
-            <a class="dl" href="activity-1-nice-framework-report.pdf" download="activity-1-nice-framework-report.pdf" download>Download Report</a>
-            <a class="dl" href="activity-1-nice-framework-presentation.pdf" download="activity-1-nice-framework-presentation.pdf" download>Download Presentation</a>
-          </div>
-        </div>
-      </div>
-      <p class="tags"><b>KEYWORDS</b> &nbsp;NICE Framework / Work Roles / KSTs / Competency Matrix / Gap Analysis</p>
-    </article>
-
-    <!-- ACTIVITY 2 -->
-    <article class="activity" id="activity-2">
-      <div class="act-head">
-        <div class="act-no" aria-hidden="true">02</div>
-        <div>
-          <p class="kind">Activity 02 · Practical Laboratory</p>
-          <h3>Disk and File System Forensics Laboratory</h3>
-        </div>
-      </div>
-      <p class="overview"><strong>Scenario:</strong> an employee copied confidential files to an external storage device before leaving the company. The laboratory examines an NTFS disk image to reconstruct what happened, in order, from the evidence itself — acquisition, hash verification, deleted-file recovery, and timeline analysis.</p>
-      <div class="facts">
-        <div class="fact"><b>64 MiB</b><span>NTFS test image DF-A2-NTFS-001.img</span></div>
-        <div class="fact"><b>7</b><span>Files found on the image</span></div>
-        <div class="fact"><b>26</b><span>Rows in the reconstructed timeline</span></div>
-      </div>
-      <div class="cols">
-        <div class="block">
-          <h4>Key Results</h4>
-          <ul>
-            <li>A deleted file, <strong>Confidential_Memo.docx</strong>, was recovered intact, with a hash matching the original.</li>
-            <li>An extension mismatch was detected: <strong>Q4_Summary.txt</strong> is actually a PDF.</li>
-            <li>A USB device (SanDisk Ultra Fit) was identified, first connected <strong>2 December 2026, 09:31 UTC</strong>.</li>
-            <li>An E01 forensic acquisition was created and verified — its hash matches the source image.</li>
-            <li>The hypothesis — files copied to external storage before departure — is supported as a sequence of events.</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h4>Tools &amp; Method</h4>
-          <ul>
-            <li><strong>The Sleuth Kit</strong> — <code>fls</code>, <code>fsstat</code>, <code>icat</code>, <code>istat</code>, <code>tsk_recover</code>, <code>mactime</code> for file listing, metadata, recovery, and the timeline.</li>
-            <li><strong>ewfacquire / ewfverify</strong> for E01 acquisition and verification.</li>
-            <li>SHA-256 hashing at each step to prove the evidence was not altered.</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h4>Deliverables</h4>
-          <ul>
-            <li>Laboratory manual — 24 pages, with the full procedure, screenshots, and real results.</li>
-            <li>A short practical in-class demonstration of the examination steps on the image.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="report">
-        <div class="report-bar">
-          <div class="rt">Full Report &amp; Presentation — Activity 2<small>Laboratory manual: 24 pages · Demonstration presentation: 8 slides (PDF)</small></div>
-          <div class="report-actions">
-            <a class="dl" href="activity-2-digital-forensics-lab-manual.pdf" download="activity-2-digital-forensics-lab-manual.pdf" download>Download Report</a>
-            <a class="dl" href="activity-2-lab-demonstration-presentation.pdf" download="activity-2-lab-demonstration-presentation.pdf" download>Download Presentation</a>
-          </div>
-        </div>
-      </div>
-      <p class="tags"><b>KEYWORDS</b> &nbsp;NTFS / The Sleuth Kit / E01 Acquisition / Deleted-File Recovery / Timeline / SHA-256</p>
-    </article>
-
-    <!-- ACTIVITY 3 -->
-    <article class="activity a3" id="activity-3">
-      <div class="act-head">
-        <div class="act-no" aria-hidden="true">03</div>
-        <div>
-          <p class="kind">Activity 03 · 30% — The Main Investigation</p>
-          <h3>Digital Forensic Investigation of the 6th of October Advertising Incident</h3>
-        </div>
-      </div>
-      <p class="overview">On <strong>Thursday 29 October 2026</strong>, a digital advertising screen on the 26 July Corridor in Giza, towards Sheikh Zayed / 6th of October, displayed explicit content instead of advertisements. The Ministry of Interior and the operator, Al Arabia United, both issued statements the same day.</p>
-      <div class="facts">
-        <div class="fact"><b>11</b><span>Public sources registered (S01–S11), each credibility-assessed</span></div>
-        <div class="fact"><b>4</b><span>Possible explanations analysed</span></div>
-        <div class="fact"><b>16</b><span>Pages of report content + 10 presentation slides</span></div>
-      </div>
-      <div class="cols">
-        <div class="block">
-          <h4>What Was Produced</h4>
-          <ul>
-            <li>A sources register separating official statements from secondary reporting, with a credibility assessment for each source.</li>
-            <li>An evidence matrix identifying the possible digital evidence: advertising-system and controller logs, network records, cameras, and social media.</li>
-            <li>A collection and preservation plan covering chain of custody and hashing.</li>
-            <li>A timeline of the incident, four possible explanations for a compromise or operational error, and 11 recommendations.</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h4>Tools &amp; Method</h4>
-          <ul>
-            <li>Open-source investigation (OSINT) from published sources only.</li>
-            <li>Every claim graded by source type — official statement, operator statement, secondary reporting, or unverified claim.</li>
-            <li>No unauthorised access to any system was attempted.</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h4>Deliverables</h4>
-          <ul>
-            <li>Investigation report — 16 pages of content plus cover (within the required 12–18 pages).</li>
-            <li>Presentation — 10 slides.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="report">
-        <div class="report-bar">
-          <div class="rt">Full Report &amp; Presentation — Activity 3<small>Report: 19 pages · Presentation: 10 slides (PDF)</small></div>
-          <div class="report-actions">
-            <a class="dl" href="activity-3-advertising-incident-report.pdf" download="activity-3-advertising-incident-report.pdf" download>Download Report</a>
-            <a class="dl" href="activity-3-advertising-incident-presentation.pdf" download="activity-3-advertising-incident-presentation.pdf" download>Download Presentation</a>
-          </div>
-        </div>
-      </div>
-      <p class="tags"><b>KEYWORDS</b> &nbsp;Incident Response / Evidence Sources / Timeline / Preservation / Chain of Custody / OSINT</p>
-    </article>
-
-    <!-- ACTIVITY 4 -->
-    <article class="activity" id="activity-4">
-      <div class="act-head">
-        <div class="act-no" aria-hidden="true">04</div>
-        <div>
-          <p class="kind">Activity 04 · Standards-Based Sanitization</p>
-          <h3>Storage Media Sanitization Based on NIST SP 800-88</h3>
-        </div>
-      </div>
-      <p class="overview">The three sanitization methods in <strong>NIST SP 800-88</strong> — <strong>Clear</strong> (logical overwrite), <strong>Purge</strong> (deeper, firmware-level), and <strong>Destroy</strong> (physical destruction) — were compared, with a decision matrix for HDD, SSD, and USB flash media.</p>
-      <div class="facts">
-        <div class="fact"><b>5</b><span>Planted files on the test image</span></div>
-        <div class="fact"><b>0</b><span>Non-zero bytes after Clear</span></div>
-        <div class="fact"><b>0</b><span>Keyword hits after Clear</span></div>
-      </div>
-      <div class="cols">
-        <div class="block">
-          <h4>Practical Demonstration — Results</h4>
-          <ul>
-            <li>Deletion was shown <strong>not</strong> to be sanitization: the deleted files were still recoverable, with matching hashes.</li>
-            <li>Clear was then applied as a single-pass zero overwrite.</li>
-            <li>Afterwards the image hash was identical to an all-zero file of the same size, with no readable filesystem remaining.</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h4>Tools &amp; Method</h4>
-          <ul>
-            <li>Media classification and method selection per NIST SP 800-88 (Clear / Purge / Destroy).</li>
-            <li>Overwrite and verification on a controlled test image, checked by hashing and keyword search.</li>
-            <li>A sanitization certificate / record completed for the demonstration.</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h4>Deliverables</h4>
-          <ul>
-            <li>Technical report — 9 pages of content plus cover (within the required 8–12 pages).</li>
-            <li>Media Sanitization Certificate / Record included in the report.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="report">
-        <div class="report-bar">
-          <div class="rt">Full Report — Activity 4<small>Report: 10 pages (PDF)</small></div>
-          <div class="report-actions">
-            <a class="dl" href="activity-4-media-sanitization-report.pdf" download="activity-4-media-sanitization-report.pdf" download>Download Report</a>
-          </div>
-        </div>
-      </div>
-      <p class="tags"><b>KEYWORDS</b> &nbsp;NIST SP 800-88 / Clear · Purge · Destroy / HDD / SSD / USB Flash / Verification</p>
-    </article>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="sec-head"><span class="idx">03 — Skills</span><h2>Skills &amp; Tools</h2><p>Developed through coursework, laboratory practice, and certification study.</p></div>
-    <div class="skill-cols">
-      <div class="card block">
-        <h4>Security &amp; Forensics</h4>
-        <ul class="pills">
-          <li><span>The Sleuth Kit</span></li>
-          <li><span>ewfacquire / ewfverify (E01)</span></li>
-          <li><span>SHA-256 verification</span></li>
-          <li><span>Deleted-file recovery</span></li>
-          <li><span>Timeline analysis</span></li>
-          <li><span>OSINT investigation</span></li>
-        </ul>
-      </div>
-      <div class="card block">
-        <h4>Systems &amp; Networking</h4>
-        <ul class="pills">
-          <li><span>Linux</span></li>
-          <li><span>NTFS file systems</span></li>
-          <li><span>Networking</span></li>
-          <li><span>Cloud computing</span></li>
-          <li><span>HCIA-Security</span></li>
-        </ul>
-      </div>
-      <div class="card block">
-        <h4>Programming &amp; Languages</h4>
-        <ul class="pills">
-          <li><span>Python</span></li>
-          <li><span>Java</span></li>
-          <li><span>English — B1</span></li>
-          <li><span>Technical reporting</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <h3 class="subhead">Forensic Workflow</h3>
-    <div class="workflow">
-      <span><b>STEP 1</b>Identification</span>
-      <span><b>STEP 2</b>Preservation</span>
-      <span><b>STEP 3</b>Acquisition</span>
-      <span><b>STEP 4</b>Examination</span>
-      <span><b>STEP 5</b>Analysis</span>
-      <span><b>STEP 6</b>Verification</span>
-      <span><b>STEP 7</b>Reporting</span>
-    </div>
-    <p class="workflow-note">Evidence integrity, documentation, and reproducibility are essential throughout every stage of the process.</p>
-
-    <h3 class="subhead">Academic Learning Outcomes</h3>
-    <ul class="outcomes">
-      <li>Digital evidence awareness</li>
-      <li>Forensic methodology</li>
-      <li>Disk &amp; file system examination</li>
-      <li>Incident investigation</li>
-      <li>Evidence preservation</li>
-      <li>Technical documentation</li>
-      <li>Standards-based decision making</li>
-      <li>Ethical and legal awareness</li>
-    </ul>
-  </section>
-
-  <!-- CERTIFICATES -->
-  <section id="certificates">
-    <div class="sec-head"><span class="idx">04 — Certificates</span><h2>Certificates</h2><p>Certifications and course certificates earned alongside university study.</p></div>
-    <div class="card cert-card">
-      <table class="cert-table">
-        <thead><tr><th>Certificate</th><th>Issuer</th><th style="text-align:right">Issued</th></tr></thead>
-        <tbody>
-          <tr><td>HCIA-Security V4.0 Course</td><td class="issuer">Huawei ICT Academy</td><td class="when">16 April 2026</td></tr>
-          <tr><td>Overview of AI</td><td class="issuer">Huawei ICT Academy</td><td class="when">24 May 2026</td></tr>
-          <tr><td>HCIA-Cloud Computing V5.5 Course</td><td class="issuer">Huawei ICT Academy</td><td class="when">25 May 2026</td></tr>
-          <tr><td>CCNA</td><td class="issuer">Certificate</td><td class="when">—</td></tr>
-          <tr><td>Cybersecurity Course Certificate</td><td class="issuer">NTI</td><td class="when">—</td></tr>
-          <tr><td>Python Course Certificate</td><td class="issuer">Course certificate</td><td class="when">—</td></tr>
-          <tr><td>Java Course Certificate</td><td class="issuer">Course certificate</td><td class="when">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+:root{--bg:#050a0e;--panel:#0b1a22;--panel2:#0e222d;--ink:#e8f6f0;--muted:#9db8ad;--faint:#6f8a7f;--line:#17303a;--green:#00e5a0;--cyan:#22d3ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 85% -100px,rgba(0,229,160,.13),transparent 60%),radial-gradient(700px 420px at -10% 340px,rgba(34,211,238,.09),transparent 60%),var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;font-size:16.5px;line-height:1.65}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:40;background:rgba(5,10,14,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;gap:11px;align-items:center;text-decoration:none;font-weight:700}.mark{width:36px;height:36px;border-radius:10px;background:var(--green);color:#04120c;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:600}
+.brand small{display:block;font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:999px}nav a:hover{color:var(--green);background:var(--panel2)}
+.hero{padding:76px 0 48px}.eyebrow{font-family:"JetBrains Mono",monospace;color:var(--green);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(52px,8.5vw,94px);line-height:1.02;letter-spacing:-.03em;margin:14px 0}
+.grad{background:linear-gradient(92deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(19px,2.6vw,25px);font-weight:700;margin:0 0 12px}.lede{color:var(--muted);font-size:18px;max-width:700px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 42px}.btn{text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}.btn:hover{border-color:var(--green);color:var(--green)}.btn.primary{background:var(--green);color:#04120c;border-color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.stat b{display:block;font-size:30px;color:var(--green)}.stat span{color:var(--muted);font-size:13.5px}
+.terminal{margin-top:26px;background:#03080b;border:1px solid var(--line);border-radius:16px;padding:20px 22px;font-family:"JetBrains Mono",monospace;font-size:14px;color:#b7f4dc;overflow-x:auto;white-space:pre}
+.terminal .dim{color:var(--faint)}.terminal .cmd{color:var(--cyan)}
+section{padding:52px 0 8px}h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.02em;margin:6px 0 10px}.sub{color:var(--muted);max-width:720px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);margin:0}
+.tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);border:1px solid #14532d;background:rgba(0,229,160,.08);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tags span{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#c9f7e3;border:1px solid var(--line);background:#081218;padding:6px 11px;border-radius:999px}
+.cert{display:flex;justify-content:space-between;gap:16px}.cert .when{font-family:"JetBrains Mono",monospace;color:var(--cyan);font-size:13px;white-space:nowrap}
+.dl{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.dl a{font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:999px;background:#081218}.dl a:hover{border-color:var(--green);color:var(--green)}
+.contact{background:linear-gradient(135deg,rgba(0,229,160,.12),rgba(34,211,238,.07));border:1px solid #1c4a3a;border-radius:22px;padding:34px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px;color:var(--faint);font-size:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.grid,.grid2{grid-template-columns:1fr}.hero{padding-top:48px}}
+</style></head><body>
+<header class="top"><div class="top-in">
+<a class="brand" href="#top"><span class="mark">A_</span><span>Ahmed Hazem<small>Cybersecurity Student</small></span></a>
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main class="wrap" id="top">
+<div class="hero">
+<p class="eyebrow">$ whoami</p>
+<h1>Ahmed <span class="grad">Hazem</span></h1>
+<p class="role">Cybersecurity Student — learning penetration testing &amp; network security</p>
+<p class="lede">Student at the Egyptian Russian University (expected graduation 2027), based in Mansoura, Egypt. I study how systems are attacked and defended: network scanning with Nmap, traffic analysis with Wireshark, incident response labs, and digital forensics coursework.</p>
+<div class="actions"><a class="btn primary" href="#projects">View my work</a><a class="btn" href="#certificates">Certificates</a><a class="btn" href="https://github.com/Ahmedx72" target="_blank" rel="noopener">GitHub ↗</a></div>
+<div class="stats">
+<div class="stat"><b>7</b><span>certificates &amp; courses</span></div>
+<div class="stat"><b>100%</b><span>TryHackMe Incident Response room</span></div>
+<div class="stat"><b>72h</b><span>NTI Cybersecurity Academy</span></div>
+<div class="stat"><b>2027</b><span>expected graduation, ERU</span></div>
+</div>
+<div class="terminal"><span class="dim"># currently learning</span>
+<span class="cmd">$</span> nmap -sV -sC target.lab
+<span class="cmd">$</span> wireshark --capture-filter "tcp port 443"
+<span class="cmd">$</span> python3 recon.py --help
+<span class="dim">→ penetration testing fundamentals, networking, forensics</span></div>
 </div>
 
-<!-- CONTACT -->
-<div class="contact" id="contact">
-  <div class="contact-in">
-    <span class="idx">05 — Contact</span>
-    <h2>Ahmed Hazem</h2>
-    <p class="role2">Cybersecurity Student — Egyptian Russian University · Mansoura, Egypt</p>
-    <div class="contact-links">
-      <a href="mailto:hazem251104@gmail.com"><small>Email</small><span>hazem251104@gmail.com</span></a>
-      <a href="tel:+201062413185"><small>Phone</small><span>01062413185</span></a>
-    </div>
-    <footer>
-      <span>© 2026 Ahmed Hazem</span>
-      <span>Digital Forensics Academic Portfolio</span>
-    </footer>
-  </div>
-</div>
+<section id="about"><p class="eyebrow">01 · About</p><h2>Learning how attacks work — to stop them</h2>
+<p class="sub">I am a cybersecurity student building hands-on skills step by step: understanding networks first, then how they are scanned, tested and defended. My coursework covers digital forensics, incident response and security operations, and I practice in labs like TryHackMe. Penetration testing is the direction I am actively learning — through study, labs and certifications.</p></section>
 
-<script>
-var navLinks = document.querySelectorAll('.topnav a');
-var sections = ['profile','activities','skills','certificates','contact'];
-var observer = new IntersectionObserver(function(entries){
-  entries.forEach(function(en){
-    if(en.isIntersecting){
-      navLinks.forEach(function(l){ l.classList.toggle('active', l.getAttribute('data-nav') === en.target.id); });
-    }
-  });
-}, {rootMargin:'-30% 0px -60% 0px'});
-sections.forEach(function(id){ var el = document.getElementById(id); if(el) observer.observe(el); });
-</script>
-</body>
-</html>
+<section id="skills"><p class="eyebrow">02 · Skills</p><h2>What I study &amp; practice</h2>
+<p class="sub">Tools and topics from my university courses, certifications and lab practice.</p>
+<div class="grid">
+<div class="card"><span class="tag">Learning</span><h3>Penetration Testing</h3><p>Reconnaissance and enumeration fundamentals, practiced in legal lab environments such as TryHackMe.</p><div class="tags"><span>Nmap</span><span>Recon</span><span>Enumeration</span><span>TryHackMe</span></div></div>
+<div class="card"><span class="tag">Networks</span><h3>Network Security</h3><p>How traffic moves, how it is captured, and how attacks show up in packets and logs.</p><div class="tags"><span>Wireshark</span><span>TCP/IP</span><span>CCNA</span><span>System Logs</span></div></div>
+<div class="card"><span class="tag">Defence</span><h3>Incident Response</h3><p>Response process, evidence handling and analysis — including a completed TryHackMe room at 100%.</p><div class="tags"><span>IR Process</span><span>Windows Logs</span><span>Event IDs</span></div></div>
+<div class="card"><span class="tag">Forensics</span><h3>Digital Forensics</h3><p>Disk and file-system forensics, media sanitization and case reporting from university activities.</p><div class="tags"><span>Disk Forensics</span><span>NTFS</span><span>NIST 800-88</span></div></div>
+<div class="card"><span class="tag">Code</span><h3>Programming</h3><p>Scripting and programming fundamentals for security tasks and automation.</p><div class="tags"><span>Python</span><span>Java</span></div></div>
+<div class="card"><span class="tag">Cloud &amp; AI</span><h3>Cloud &amp; AI Basics</h3><p>Huawei-certified foundations in security, cloud computing and artificial intelligence.</p><div class="tags"><span>HCIA-Security</span><span>HCIA-Cloud</span><span>Overview of AI</span></div></div>
+</div></section>
+
+<section id="certificates"><p class="eyebrow">03 · Certificates</p><h2>Certifications &amp; training</h2>
+<p class="sub">Verified certificates and completed training.</p>
+<div class="grid2">
+<div class="card cert"><div><h3>HCIA-Security V4.0</h3><p>Huawei ICT Academy</p></div><span class="when">Apr 2026</span></div>
+<div class="card cert"><div><h3>HCIA-Cloud Computing V5.5</h3><p>Huawei</p></div><span class="when">May 2026</span></div>
+<div class="card cert"><div><h3>Overview of AI</h3><p>Huawei</p></div><span class="when">May 2026</span></div>
+<div class="card cert"><div><h3>Cybersecurity Academy (Undergraduate Level)</h3><p>NTI — 72 hours (60 technical + 12 freelance)</p></div><span class="when">2025</span></div>
+<div class="card cert"><div><h3>Python Fundamental Course</h3><p>ERU Faculty of Artificial Intelligence</p></div><span class="when">Jan–Feb 2026</span></div>
+<div class="card cert"><div><h3>CCNA &amp; Java</h3><p>Networking and programming coursework</p></div><span class="when">Coursework</span></div>
+</div></section>
+
+<section id="projects"><p class="eyebrow">04 · Projects</p><h2>Coursework &amp; labs</h2>
+<p class="sub">University activities and lab work, with downloadable reports and presentations.</p>
+<div class="grid2">
+<div class="card"><span class="tag">TryHackMe</span><h3>Incident Response Process</h3><p>Completed the full room (6 tasks, 100%) covering the incident response lifecycle, Windows registry and log analysis.</p></div>
+<div class="card"><span class="tag">Activity 1</span><h3>NICE Framework</h3><p>Mapping cybersecurity work roles and tasks using the NICE Framework.</p><div class="dl"><a href="activity-1-nice-framework-report.pdf" download>↓ Report PDF</a><a href="activity-1-nice-framework-presentation.pdf" download>↓ Presentation PDF</a></div></div>
+<div class="card"><span class="tag">Activity 2</span><h3>Disk &amp; File System Forensics</h3><p>Hands-on lab manual: imaging, hashing, file recovery and analysis on a test NTFS image.</p><div class="dl"><a href="activity-2-digital-forensics-lab-manual.pdf" download>↓ Lab Manual PDF</a><a href="activity-2-lab-demonstration-presentation.pdf" download>↓ Presentation PDF</a></div></div>
+<div class="card"><span class="tag">Activity 3</span><h3>Advertising Incident Analysis</h3><p>Case study and incident analysis report with team presentation.</p><div class="dl"><a href="activity-3-advertising-incident-report.pdf" download>↓ Report PDF</a><a href="activity-3-advertising-incident-presentation.pdf" download>↓ Presentation PDF</a></div></div>
+<div class="card"><span class="tag">Activity 4</span><h3>Media Sanitization</h3><p>Sanitization procedures following NIST SP 800-88 guidance, with certificate record.</p><div class="dl"><a href="activity-4-media-sanitization-report.pdf" download>↓ Report PDF</a></div></div>
+<div class="card"><span class="tag">Practical</span><h3>Wireshark &amp; System Logs</h3><p>Practical study of packet capture analysis, display filters, Windows Event Viewer and logon event investigation.</p></div>
+</div></section>
+
+<section id="contact"><p class="eyebrow">05 · Contact</p><h2>Get in touch</h2>
+<div class="contact"><p class="sub" style="margin-bottom:18px">Open to internships, training opportunities and connecting with people in cybersecurity.</p>
+<div class="actions" style="margin:0"><a class="btn primary" href="mailto:hazem251104@gmail.com">hazem251104@gmail.com</a><a class="btn" href="https://github.com/Ahmedx72" target="_blank" rel="noopener">github.com/Ahmedx72 ↗</a></div></div></section>
+</main>
+<footer><div class="wrap">© <span id="y"></span> Ahmed Hazem · Cybersecurity Student · Egyptian Russian University · Mansoura, Egypt</div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body></html>
